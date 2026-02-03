@@ -8,6 +8,10 @@ import Dashboard from '../pages/dashboard/Dashboard';
 import Members from '../pages/users/Members';
 import AddMember from '../pages/users/AddMember';
 import Roles from '../pages/roles/Roles';
+import Trees from '../pages/trees/Trees';
+import AddParent from '../pages/trees/AddParent';
+import AddChild from '../pages/trees/AddChild';
+import AddMemberTree from '../pages/trees/AddMemberTree';
 
 const AppRoutes = () => {
     return (
@@ -45,6 +49,48 @@ const AppRoutes = () => {
                     <ProtectedRoute>
                         <DashboardLayout>
                             <AddMember />
+                        </DashboardLayout>
+                    </ProtectedRoute>
+                }
+            />
+
+            {/* Trees Pages */}
+            <Route
+                path="/trees"
+                element={
+                    <ProtectedRoute>
+                        <DashboardLayout>
+                            <Trees />
+                        </DashboardLayout>
+                    </ProtectedRoute>
+                }
+            />
+            <Route
+                path="/trees/add"
+                element={
+                    <ProtectedRoute>
+                        <DashboardLayout>
+                            <AddMemberTree />
+                        </DashboardLayout>
+                    </ProtectedRoute>
+                }
+            />
+            <Route
+                path="/trees/add-parent"
+                element={
+                    <ProtectedRoute>
+                        <DashboardLayout>
+                            <AddParent />
+                        </DashboardLayout>
+                    </ProtectedRoute>
+                }
+            />
+            <Route
+                path="/trees/add-child"
+                element={
+                    <ProtectedRoute>
+                        <DashboardLayout>
+                            <AddChild />
                         </DashboardLayout>
                     </ProtectedRoute>
                 }
